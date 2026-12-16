@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xd:acceleratorMap xmlns:xd="http://www.xilinx.com/xidane" xd:functionName="gcd_hls" xd:componentRef="gcd_hls" xd:initiationInterval="200" xd:clockPeriod="10.000000" xd:sequential="true" xd:hostMachine="64" xd:reset="control">
+  <xd:controlReg xd:name="control" xd:interfaceRef="s_axi_CTRL" xd:busTypeRef="axilite" xd:type="generic_axi_lite" xd:offset="0x0"/>
+  <xd:arg xd:name="a0" xd:originalName="a0" xd:direction="in" xd:interfaceRef="s_axi_CTRL" xd:busTypeRef="axilite" xd:offset="0x10" xd:handshakeRef="ap_none" xd:dataWidth="6"/>
+  <xd:arg xd:name="b0" xd:originalName="b0" xd:direction="in" xd:interfaceRef="s_axi_CTRL" xd:busTypeRef="axilite" xd:offset="0x18" xd:handshakeRef="ap_none" xd:dataWidth="6"/>
+  <xd:arg xd:name="a1" xd:originalName="a1" xd:direction="in" xd:interfaceRef="s_axi_CTRL" xd:busTypeRef="axilite" xd:offset="0x20" xd:handshakeRef="ap_none" xd:dataWidth="6"/>
+  <xd:arg xd:name="b1" xd:originalName="b1" xd:direction="in" xd:interfaceRef="s_axi_CTRL" xd:busTypeRef="axilite" xd:offset="0x28" xd:handshakeRef="ap_none" xd:dataWidth="6"/>
+  <xd:arg xd:name="a2" xd:originalName="a2" xd:direction="in" xd:interfaceRef="s_axi_CTRL" xd:busTypeRef="axilite" xd:offset="0x30" xd:handshakeRef="ap_none" xd:dataWidth="6"/>
+  <xd:arg xd:name="b2" xd:originalName="b2" xd:direction="in" xd:interfaceRef="s_axi_CTRL" xd:busTypeRef="axilite" xd:offset="0x38" xd:handshakeRef="ap_none" xd:dataWidth="6"/>
+  <xd:arg xd:name="gcd0" xd:originalName="gcd0" xd:direction="out" xd:interfaceRef="s_axi_CTRL" xd:busTypeRef="axilite" xd:offset="0x40" xd:statusOffset="0x44" xd:handshakeRef="ap_vld" xd:dataWidth="6"/>
+  <xd:arg xd:name="gcd1" xd:originalName="gcd1" xd:direction="out" xd:interfaceRef="s_axi_CTRL" xd:busTypeRef="axilite" xd:offset="0x48" xd:statusOffset="0x4C" xd:handshakeRef="ap_vld" xd:dataWidth="6"/>
+  <xd:arg xd:name="gcd2" xd:originalName="gcd2" xd:direction="out" xd:interfaceRef="s_axi_CTRL" xd:busTypeRef="axilite" xd:offset="0x50" xd:statusOffset="0x54" xd:handshakeRef="ap_vld" xd:dataWidth="6"/>
+  <xd:latencyEstimates xd:best-case="137" xd:worst-case="199" xd:average-case="137"/>
+  <xd:resourceEstimates xd:LUT="329" xd:FF="226" xd:BRAM="0" xd:DSP="0"/>
+</xd:acceleratorMap>

@@ -1,0 +1,177 @@
+
+
+================================================================
+== Vivado HLS Report for 'stage_ex'
+================================================================
+* Date:           Tue Dec 01 14:51:51 2026
+
+* Version:        2016.3 (Build 1682563 on Mon Oct 10 19:41:59 MDT 2016)
+* Project:        GCD_Pipeline_HLS
+* Solution:       solution3
+* Product family: zynq
+* Target device:  xc7z020clg484-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing (ns): 
+    * Summary: 
+    +--------+-------+----------+------------+
+    |  Clock | Target| Estimated| Uncertainty|
+    +--------+-------+----------+------------+
+    |ap_clk  |  10.00|      7.88|        1.25|
+    +--------+-------+----------+------------+
+
++ Latency (clock cycles): 
+    * Summary: 
+    +-----+-----+-----+-----+---------+
+    |  Latency  |  Interval | Pipeline|
+    | min | max | min | max |   Type  |
+    +-----+-----+-----+-----+---------+
+    |    7|  196|    7|  196|   none  |
+    +-----+-----+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +----------------+-----+-----+----------+-----------+-----------+--------+----------+
+        |                |  Latency  | Iteration|  Initiation Interval  |  Trip  |          |
+        |    Loop Name   | min | max |  Latency |  achieved |   target  |  Count | Pipelined|
+        +----------------+-----+-----+----------+-----------+-----------+--------+----------+
+        |- EXECUTE_LOOP  |    6|  195|  2 ~ 65  |          -|          -|       3|    no    |
+        | + GCD_LOOP     |    1|   63|         1|          -|          -| 1 ~ 63 |    no    |
+        +----------------+-----+-----+----------+-----------+-----------+--------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-------+--------+-------+
+|       Name      | BRAM_18K| DSP48E|   FF   |  LUT  |
++-----------------+---------+-------+--------+-------+
+|DSP              |        -|      -|       -|      -|
+|Expression       |        -|      -|       0|     51|
+|FIFO             |        -|      -|       -|      -|
+|Instance         |        -|      -|       -|      -|
+|Memory           |        -|      -|       -|      -|
+|Multiplexer      |        -|      -|       -|     37|
+|Register         |        -|      -|      37|      -|
++-----------------+---------+-------+--------+-------+
+|Total            |        0|      0|      37|     88|
++-----------------+---------+-------+--------+-------+
+|Available        |      280|    220|  106400|  53200|
++-----------------+---------+-------+--------+-------+
+|Utilization (%)  |        0|      0|   ~0   |   ~0  |
++-----------------+---------+-------+--------+-------+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP48: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +------------------------+----------+-------+---+----+------------+------------+
+    |      Variable Name     | Operation| DSP48E| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +------------------------+----------+-------+---+----+------------+------------+
+    |i_1_fu_166_p2           |     +    |      0|  0|   2|           2|           1|
+    |i_2_fu_190_p2           |     +    |      0|  0|   6|           6|           1|
+    |a_V_assign_fu_208_p2    |     -    |      0|  0|   6|           6|           6|
+    |b_V_assign_fu_214_p2    |     -    |      0|  0|   6|           6|           6|
+    |ap_condition_120        |    and   |      0|  0|   1|           1|           1|
+    |start_write             |    and   |      0|  0|   1|           1|           1|
+    |exitcond_fu_160_p2      |   icmp   |      0|  0|   1|           2|           2|
+    |tmp_1_fu_196_p2         |   icmp   |      0|  0|   3|           6|           6|
+    |tmp_3_fu_202_p2         |   icmp   |      0|  0|   3|           6|           6|
+    |tmp_8_fu_178_p2         |   icmp   |      0|  0|   3|           6|           1|
+    |tmp_fu_172_p2           |   icmp   |      0|  0|   3|           6|           1|
+    |tmp_s_fu_184_p2         |   icmp   |      0|  0|   3|           6|           2|
+    |ap_condition_102        |    or    |      0|  0|   1|           1|           1|
+    |a_V_assign_2_fu_220_p3  |  select  |      0|  0|   6|           1|           6|
+    |b_V_assign_2_fu_228_p3  |  select  |      0|  0|   6|           1|           6|
+    +------------------------+----------+-------+---+----+------------+------------+
+    |Total                   |          |      0|  0|  51|          57|          47|
+    +------------------------+----------+-------+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-----------------------+----+-----------+-----+-----------+
+    |          Name         | LUT| Input Size| Bits| Total Bits|
+    +-----------------------+----+-----------+-----+-----------+
+    |a_fifo_V_V_blk_n       |   1|          2|    1|          2|
+    |answer_V_reg_118       |   6|          2|    6|         12|
+    |ap_NS_fsm              |   1|          4|    1|          4|
+    |b_assign_reg_127       |   6|          2|    6|         12|
+    |b_fifo_V_V_blk_n       |   1|          2|    1|          2|
+    |i_0_i_reg_136          |   6|          2|    6|         12|
+    |i_reg_107              |   2|          2|    2|          4|
+    |real_start             |   1|          2|    1|          2|
+    |result_fifo_V_V_blk_n  |   1|          2|    1|          2|
+    |tmp_V_phi_fu_150_p6    |   6|          2|    6|         12|
+    |tmp_V_reg_147          |   6|          3|    6|         18|
+    +-----------------------+----+-----------+-----+-----------+
+    |Total                  |  37|         25|   37|         82|
+    +-----------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-----------------------+---+----+-----+-----------+
+    |          Name         | FF| LUT| Bits| Const Bits|
+    +-----------------------+---+----+-----+-----------+
+    |answer_V_reg_118       |  6|   0|    6|          0|
+    |ap_CS_fsm              |  3|   0|    3|          0|
+    |ap_done_reg            |  1|   0|    1|          0|
+    |b_assign_reg_127       |  6|   0|    6|          0|
+    |i_0_i_reg_136          |  6|   0|    6|          0|
+    |i_1_reg_239            |  2|   0|    2|          0|
+    |i_reg_107              |  2|   0|    2|          0|
+    |real_start_status_reg  |  1|   0|    1|          0|
+    |start_control_reg      |  1|   0|    1|          0|
+    |start_once_reg         |  1|   0|    1|          0|
+    |tmp_8_reg_260          |  1|   0|    1|          0|
+    |tmp_V_reg_147          |  6|   0|    6|          0|
+    |tmp_reg_256            |  1|   0|    1|          0|
+    +-----------------------+---+----+-----+-----------+
+    |Total                  | 37|   0|   37|          0|
+    +-----------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------------+-----+-----+------------+-----------------+--------------+
+|        RTL Ports       | Dir | Bits|  Protocol  |  Source Object  |    C Type    |
++------------------------+-----+-----+------------+-----------------+--------------+
+|ap_clk                  |  in |    1| ap_ctrl_hs |     stage_ex    | return value |
+|ap_rst                  |  in |    1| ap_ctrl_hs |     stage_ex    | return value |
+|ap_start                |  in |    1| ap_ctrl_hs |     stage_ex    | return value |
+|start_full_n            |  in |    1| ap_ctrl_hs |     stage_ex    | return value |
+|ap_ready                | out |    1| ap_ctrl_hs |     stage_ex    | return value |
+|ap_done                 | out |    1| ap_ctrl_hs |     stage_ex    | return value |
+|ap_continue             |  in |    1| ap_ctrl_hs |     stage_ex    | return value |
+|ap_idle                 | out |    1| ap_ctrl_hs |     stage_ex    | return value |
+|start_out               | out |    1| ap_ctrl_hs |     stage_ex    | return value |
+|start_write             | out |    1| ap_ctrl_hs |     stage_ex    | return value |
+|a_fifo_V_V_dout         |  in |    6|   ap_fifo  |    a_fifo_V_V   |    pointer   |
+|a_fifo_V_V_empty_n      |  in |    1|   ap_fifo  |    a_fifo_V_V   |    pointer   |
+|a_fifo_V_V_read         | out |    1|   ap_fifo  |    a_fifo_V_V   |    pointer   |
+|b_fifo_V_V_dout         |  in |    6|   ap_fifo  |    b_fifo_V_V   |    pointer   |
+|b_fifo_V_V_empty_n      |  in |    1|   ap_fifo  |    b_fifo_V_V   |    pointer   |
+|b_fifo_V_V_read         | out |    1|   ap_fifo  |    b_fifo_V_V   |    pointer   |
+|result_fifo_V_V_din     | out |    6|   ap_fifo  | result_fifo_V_V |    pointer   |
+|result_fifo_V_V_full_n  |  in |    1|   ap_fifo  | result_fifo_V_V |    pointer   |
+|result_fifo_V_V_write   | out |    1|   ap_fifo  | result_fifo_V_V |    pointer   |
++------------------------+-----+-----+------------+-----------------+--------------+
+
